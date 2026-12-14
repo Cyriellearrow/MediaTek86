@@ -51,10 +51,10 @@
     <Compile Include="controller\FrmAbsenceController.cs" />
     <Compile Include="controller\FrmPersonnelController.cs" />
     <Compile Include="dal\Access.cs" />
-    <Compile Include="dal\DeveloppeurAccess.cs" />
+    <Compile Include="dal\PersonnelAccess.cs" />
     <Compile Include="dal\ProfilAccess.cs" />
     <Compile Include="model\Admin.cs" />
-    <Compile Include="model\developpeur.cs" />
+    <Compile Include="model\Personnel.cs" />
     <Compile Include="model\Profil.cs" />
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
@@ -85,6 +85,15 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>Resources.resx</DependentUpon>
     </Compile>
+    <EmbeddedResource Include="view\FrmAbsence.resx">
+      <DependentUpon>FrmAbsence.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="view\FrmAuthentification.resx">
+      <DependentUpon>FrmAuthentification.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="view\FrmPersonnel.resx">
+      <DependentUpon>FrmPersonnel.cs</DependentUpon>
+    </EmbeddedResource>
     <None Include="Properties\Settings.settings">
       <Generator>SettingsSingleFileGenerator</Generator>
       <LastGenOutput>Settings.Designer.cs</LastGenOutput>

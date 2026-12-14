@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace MediaTek86.dal
 {
-    internal class DeveloppeurAccess
+    internal class PersonnelAccess
     {
     }
 }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace MediaTek86.model
 {
-    internal class developpeur
+    internal class Personnel
     {
     }
 }
