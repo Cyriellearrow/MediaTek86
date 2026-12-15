@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.gbabsence = new System.Windows.Forms.GroupBox();
+            this.gbAbsence = new System.Windows.Forms.GroupBox();
             this.btnAbsSupprimer = new System.Windows.Forms.Button();
             this.btnAbsModifier = new System.Windows.Forms.Button();
             this.btnAbsAjouter = new System.Windows.Forms.Button();
@@ -42,23 +42,23 @@
             this.btnAbsEnregistrer = new System.Windows.Forms.Button();
             this.lbFin = new System.Windows.Forms.Label();
             this.lbDebut = new System.Windows.Forms.Label();
-            this.gbabsence.SuspendLayout();
+            this.gbAbsence.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvAbsences)).BeginInit();
             this.gbAjouterABS.SuspendLayout();
             this.SuspendLayout();
             // 
-            // gbabsence
+            // gbAbsence
             // 
-            this.gbabsence.Controls.Add(this.btnAbsSupprimer);
-            this.gbabsence.Controls.Add(this.btnAbsModifier);
-            this.gbabsence.Controls.Add(this.btnAbsAjouter);
-            this.gbabsence.Controls.Add(this.dgvAbsences);
-            this.gbabsence.Location = new System.Drawing.Point(12, 22);
-            this.gbabsence.Name = "gbabsence";
-            this.gbabsence.Size = new System.Drawing.Size(767, 307);
-            this.gbabsence.TabIndex = 1;
-            this.gbabsence.TabStop = false;
-            this.gbabsence.Text = "Absence personnels";
+            this.gbAbsence.Controls.Add(this.btnAbsSupprimer);
+            this.gbAbsence.Controls.Add(this.btnAbsModifier);
+            this.gbAbsence.Controls.Add(this.btnAbsAjouter);
+            this.gbAbsence.Controls.Add(this.dgvAbsences);
+            this.gbAbsence.Location = new System.Drawing.Point(12, 22);
+            this.gbAbsence.Name = "gbAbsence";
+            this.gbAbsence.Size = new System.Drawing.Size(767, 307);
+            this.gbAbsence.TabIndex = 1;
+            this.gbAbsence.TabStop = false;
+            this.gbAbsence.Text = "Absence personnels";
             // 
             // btnAbsSupprimer
             // 
@@ -187,10 +187,10 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 505);
             this.Controls.Add(this.gbAjouterABS);
-            this.Controls.Add(this.gbabsence);
+            this.Controls.Add(this.gbAbsence);
             this.Name = "FrmAbsence";
             this.Text = "FrmAbsence";
-            this.gbabsence.ResumeLayout(false);
+            this.gbAbsence.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvAbsences)).EndInit();
             this.gbAjouterABS.ResumeLayout(false);
             this.gbAjouterABS.PerformLayout();
@@ -200,7 +200,7 @@
 
         #endregion
 
-        private System.Windows.Forms.GroupBox gbabsence;
+        private System.Windows.Forms.GroupBox gbAbsence;
         private System.Windows.Forms.Button btnAbsSupprimer;
         private System.Windows.Forms.Button btnAbsModifier;
         private System.Windows.Forms.Button btnAbsAjouter;

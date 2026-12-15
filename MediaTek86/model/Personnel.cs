@@ -19,6 +19,16 @@ namespace MediaTek86.model
         public int IdService { get; set; }
         public string NomService { get; set; }
 
+        /// <summary>
+        /// Valorise les propriétés
+        /// </summary>
+        /// <param name="id"></param>
+        /// <param name="nom"></param>
+        /// <param name="prenom"></param>
+        /// <param name="tel"></param>
+        /// <param name="mail"></param>
+        /// <param name="idService"></param>
+        /// <param name="nomService"></param>
         public Personnel(int id, string nom, string prenom, string tel, string mail, int idService, string nomService = "")
         {
             Id = id;

@@ -42,7 +42,7 @@ namespace MediaTek86.view
             btnModifier.Click += BtnModifier_Click;
             btnSupprimer.Click += BtnSupprimer_Click;
             btnAbsence.Click += BtnAbsence_Click;
-            btnenregistrer.Click += BtnEnregistrer_Click;
+            btnEnregistrer.Click += BtnEnregistrer_Click;
             btnAnnuler.Click += BtnAnnuler_Click;
 
             cbService.DropDownStyle = ComboBoxStyle.DropDownList;
@@ -92,7 +92,7 @@ namespace MediaTek86.view
             mode = m;
             bool saisie = (m != Mode.Aucun);
             gbAjouterPersonnel.Enabled = saisie;
-            gbpersonnels.Enabled = !saisie;
+            gbPersonnels.Enabled = !saisie;
             if (m == Mode.Modif) gbAjouterPersonnel.Text = "modifier personnel";
             else gbAjouterPersonnel.Text = "ajouter personnel";
         }

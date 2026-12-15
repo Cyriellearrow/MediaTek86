@@ -28,7 +28,7 @@
         /// </summary>
         private void InitializeComponent()
         {
-            this.gbpersonnels = new System.Windows.Forms.GroupBox();
+            this.gbPersonnels = new System.Windows.Forms.GroupBox();
             this.btnAbsence = new System.Windows.Forms.Button();
             this.btnSupprimer = new System.Windows.Forms.Button();
             this.btnModifier = new System.Windows.Forms.Button();
@@ -41,30 +41,30 @@
             this.txtPrenom = new System.Windows.Forms.TextBox();
             this.txtNom = new System.Windows.Forms.TextBox();
             this.btnAnnuler = new System.Windows.Forms.Button();
-            this.btnenregistrer = new System.Windows.Forms.Button();
+            this.btnEnregistrer = new System.Windows.Forms.Button();
             this.lbService = new System.Windows.Forms.Label();
             this.lbTel = new System.Windows.Forms.Label();
-            this.lbmail = new System.Windows.Forms.Label();
+            this.lbMail = new System.Windows.Forms.Label();
             this.lbPrenom = new System.Windows.Forms.Label();
             this.lbNom = new System.Windows.Forms.Label();
-            this.gbpersonnels.SuspendLayout();
+            this.gbPersonnels.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvPersonnels)).BeginInit();
             this.gbAjouterPersonnel.SuspendLayout();
             this.SuspendLayout();
             // 
-            // gbpersonnels
+            // gbPersonnels
             // 
-            this.gbpersonnels.Controls.Add(this.btnAbsence);
-            this.gbpersonnels.Controls.Add(this.btnSupprimer);
-            this.gbpersonnels.Controls.Add(this.btnModifier);
-            this.gbpersonnels.Controls.Add(this.btnAjouter);
-            this.gbpersonnels.Controls.Add(this.dgvPersonnels);
-            this.gbpersonnels.Location = new System.Drawing.Point(15, 13);
-            this.gbpersonnels.Name = "gbpersonnels";
-            this.gbpersonnels.Size = new System.Drawing.Size(767, 307);
-            this.gbpersonnels.TabIndex = 0;
-            this.gbpersonnels.TabStop = false;
-            this.gbpersonnels.Text = "personnels";
+            this.gbPersonnels.Controls.Add(this.btnAbsence);
+            this.gbPersonnels.Controls.Add(this.btnSupprimer);
+            this.gbPersonnels.Controls.Add(this.btnModifier);
+            this.gbPersonnels.Controls.Add(this.btnAjouter);
+            this.gbPersonnels.Controls.Add(this.dgvPersonnels);
+            this.gbPersonnels.Location = new System.Drawing.Point(15, 13);
+            this.gbPersonnels.Name = "gbPersonnels";
+            this.gbPersonnels.Size = new System.Drawing.Size(767, 307);
+            this.gbPersonnels.TabIndex = 0;
+            this.gbPersonnels.TabStop = false;
+            this.gbPersonnels.Text = "personnels";
             // 
             // btnAbsence
             // 
@@ -120,10 +120,10 @@
             this.gbAjouterPersonnel.Controls.Add(this.txtPrenom);
             this.gbAjouterPersonnel.Controls.Add(this.txtNom);
             this.gbAjouterPersonnel.Controls.Add(this.btnAnnuler);
-            this.gbAjouterPersonnel.Controls.Add(this.btnenregistrer);
+            this.gbAjouterPersonnel.Controls.Add(this.btnEnregistrer);
             this.gbAjouterPersonnel.Controls.Add(this.lbService);
             this.gbAjouterPersonnel.Controls.Add(this.lbTel);
-            this.gbAjouterPersonnel.Controls.Add(this.lbmail);
+            this.gbAjouterPersonnel.Controls.Add(this.lbMail);
             this.gbAjouterPersonnel.Controls.Add(this.lbPrenom);
             this.gbAjouterPersonnel.Controls.Add(this.lbNom);
             this.gbAjouterPersonnel.Location = new System.Drawing.Point(15, 336);
@@ -182,14 +182,14 @@
             this.btnAnnuler.Text = "annuler";
             this.btnAnnuler.UseVisualStyleBackColor = true;
             // 
-            // btnenregistrer
+            // btnEnregistrer
             // 
-            this.btnenregistrer.Location = new System.Drawing.Point(18, 130);
-            this.btnenregistrer.Name = "btnenregistrer";
-            this.btnenregistrer.Size = new System.Drawing.Size(109, 24);
-            this.btnenregistrer.TabIndex = 5;
-            this.btnenregistrer.Text = "enregistrer";
-            this.btnenregistrer.UseVisualStyleBackColor = true;
+            this.btnEnregistrer.Location = new System.Drawing.Point(18, 130);
+            this.btnEnregistrer.Name = "btnEnregistrer";
+            this.btnEnregistrer.Size = new System.Drawing.Size(109, 24);
+            this.btnEnregistrer.TabIndex = 5;
+            this.btnEnregistrer.Text = "enregistrer";
+            this.btnEnregistrer.UseVisualStyleBackColor = true;
             // 
             // lbService
             // 
@@ -209,14 +209,14 @@
             this.lbTel.TabIndex = 3;
             this.lbTel.Text = "tel";
             // 
-            // lbmail
+            // lbMail
             // 
-            this.lbmail.AutoSize = true;
-            this.lbmail.Location = new System.Drawing.Point(391, 37);
-            this.lbmail.Name = "lbmail";
-            this.lbmail.Size = new System.Drawing.Size(32, 16);
-            this.lbmail.TabIndex = 2;
-            this.lbmail.Text = "mail";
+            this.lbMail.AutoSize = true;
+            this.lbMail.Location = new System.Drawing.Point(391, 37);
+            this.lbMail.Name = "lbMail";
+            this.lbMail.Size = new System.Drawing.Size(32, 16);
+            this.lbMail.TabIndex = 2;
+            this.lbMail.Text = "mail";
             // 
             // lbPrenom
             // 
@@ -242,10 +242,10 @@
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 508);
             this.Controls.Add(this.gbAjouterPersonnel);
-            this.Controls.Add(this.gbpersonnels);
+            this.Controls.Add(this.gbPersonnels);
             this.Name = "FrmPersonnel";
             this.Text = "FrmPersonnel";
-            this.gbpersonnels.ResumeLayout(false);
+            this.gbPersonnels.ResumeLayout(false);
             ((System.ComponentModel.ISupportInitialize)(this.dgvPersonnels)).EndInit();
             this.gbAjouterPersonnel.ResumeLayout(false);
             this.gbAjouterPersonnel.PerformLayout();
@@ -255,7 +255,7 @@
 
         #endregion
 
-        private System.Windows.Forms.GroupBox gbpersonnels;
+        private System.Windows.Forms.GroupBox gbPersonnels;
         private System.Windows.Forms.GroupBox gbAjouterPersonnel;
         private System.Windows.Forms.Button btnAbsence;
         private System.Windows.Forms.Button btnSupprimer;
@@ -268,10 +268,10 @@
         private System.Windows.Forms.TextBox txtPrenom;
         private System.Windows.Forms.TextBox txtNom;
         private System.Windows.Forms.Button btnAnnuler;
-        private System.Windows.Forms.Button btnenregistrer;
+        private System.Windows.Forms.Button btnEnregistrer;
         private System.Windows.Forms.Label lbService;
         private System.Windows.Forms.Label lbTel;
-        private System.Windows.Forms.Label lbmail;
+        private System.Windows.Forms.Label lbMail;
         private System.Windows.Forms.Label lbPrenom;
         private System.Windows.Forms.Label lbNom;
     }

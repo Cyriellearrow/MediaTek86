@@ -85,7 +85,7 @@ namespace MediaTek86.view
             mode = m;
             bool saisie = (m != Mode.Aucun);
             gbAjouterABS.Enabled = saisie;
-            gbabsence.Enabled = !saisie;
+            gbAbsence.Enabled = !saisie;
             if (m == Mode.Modif) gbAjouterABS.Text = "modifier absence";
             else gbAjouterABS.Text = "ajouter absence";
         }

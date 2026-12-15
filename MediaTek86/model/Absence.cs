@@ -17,6 +17,14 @@ namespace MediaTek86.model
         public int IdMotif { get; set; }
         public string Motif { get; set; }
 
+        /// <summary>
+        /// Valorise les propriétés
+        /// </summary>
+        /// <param name="idPersonnel"></param>
+        /// <param name="dateDebut"></param>
+        /// <param name="dateFin"></param>
+        /// <param name="idMotif"></param>
+        /// <param name="motif"></param>
         public Absence(int idPersonnel, DateTime dateDebut, DateTime dateFin, int idMotif, string motif = "")
         {
             IdPersonnel = idPersonnel;
