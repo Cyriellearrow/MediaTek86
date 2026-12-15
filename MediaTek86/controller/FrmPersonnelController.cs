@@ -43,28 +43,28 @@ namespace MediaTek86.controller
         /// <summary>
         /// Demande d'ajout d'un personnel
         /// </summary>
-        /// <param name="Personnel">objet personnel à ajouter</param>
-        public void AddPersonnel(Personnel p) 
+        /// <param name="personnel">objet personnel à ajouter</param>
+        public void AddPersonnel(Personnel personnel) 
         { 
-            personnelAccess.AddPersonnel(p);
+            personnelAccess.AddPersonnel(personnel);
         }
 
         /// <summary>
         /// Demande de mettre a jour un personnel dans la base de données
         /// </summary>
-        /// <param name="Personnel">objet personnel à mettre a jour</param>
-        public void UpdPersonnel(Personnel p) 
+        /// <param name="personnel">objet personnel à mettre a jour</param>
+        public void UpdPersonnel(Personnel personnel) 
         { 
-            personnelAccess.UpdPersonnel(p); 
+            personnelAccess.UpdPersonnel(personnel); 
         }
 
         /// <summary>
         /// Demande de supprimer un personnel dans la base de données
         /// </summary>
-        /// <param name="Personnel">objet personnel à supprimer</param>
-        public void DelPersonnel(Personnel p) 
+        /// <param name="personnel">objet personnel à supprimer</param>
+        public void DelPersonnel(Personnel personnel) 
         { 
-            personnelAccess.DelPersonnel(p); 
+            personnelAccess.DelPersonnel(personnel); 
         }
     }
 }

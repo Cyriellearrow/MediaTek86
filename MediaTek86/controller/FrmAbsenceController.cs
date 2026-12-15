@@ -44,25 +44,30 @@ namespace MediaTek86.controller
         /// <summary>
         /// Demande de ajouter une absence dans la base de données
         /// </summary>
-        /// <param name="Absence">objet absence à ajouter</param>
-        public void AddAbsence(Absence a) 
+        /// <param name="absence">objet absence à ajouter</param>
+        public void AddAbsence(Absence absence) 
         { 
-            absenceAccess.AddAbsence(a); 
+            absenceAccess.AddAbsence(absence); 
         }
 
         /// <summary>
         /// Demande d'actualiser une absence dans la base de données
         /// </summary>
-        /// <param name="Absence, ancienneDateDebut">Mettre a jour la base de données des absences</param>
-        public void UpdAbsence(Absence a, DateTime ancienneDateDebut) 
-        { absenceAccess.UpdAbsence(a, ancienneDateDebut); 
+        /// <param name="absence">Mettre a jour la base de données des absences</param>
+        /// <param name="ancienneDateDebut">Mettre a jour la base de données des absences</param>
+        public void UpdAbsence(Absence absence, DateTime ancienneDateDebut) 
+        { 
+            absenceAccess.UpdAbsence(absence, ancienneDateDebut); 
         }
 
         /// <summary>
         /// Demande de suppression d'une absence dans la base de données
         /// </summary>
-        /// <param name="Absence">objet absence à supprimer de la base de données</param>
-        public void DelAbsence(Absence a) { absenceAccess.DelAbsence(a); }
+        /// <param name="absence">objet absence à supprimer de la base de données</param>
+        public void DelAbsence(Absence absence) 
+        { 
+            absenceAccess.DelAbsence(absence); 
+        }
 
         /// <summary>
         /// Demande de verification de chevauchement d'une absence dans la base de données

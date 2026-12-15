@@ -9,8 +9,14 @@ namespace MediaTek86.dal
     /// </summary>
     public class PersonnelAccess
     {
+        /// <summary>
+        /// instance unique de la classe
+        /// </summary>
         private readonly Access access = null;
 
+        /// <summary>
+        /// Constructeur pour créer l'accès aux données
+        /// </summary>
         public PersonnelAccess()
         {
             access = Access.GetInstance();
@@ -19,6 +25,7 @@ namespace MediaTek86.dal
         /// <summary>
         /// Liste des services
         /// </summary>
+        /// <returns>Liste des services</returns>
         public List<Service> GetLesServices()
         {
             List<Service> lesServices = new List<Service>();
@@ -32,6 +39,7 @@ namespace MediaTek86.dal
         /// <summary>
         /// Liste du personnel avec le nom de son service
         /// </summary>
+        /// <returns>Liste du personnel</returns>
         public List<Personnel> GetLesPersonnels()
         {
             string req = "select p.idpersonnel, p.nom, p.prenom, p.tel, p.mail, p.idservice, s.nom ";
@@ -48,44 +56,53 @@ namespace MediaTek86.dal
             return lesPersonnels;
         }
 
-        public void AddPersonnel(Personnel p)
+        /// <summary>
+        /// Ajouter un personnel à la base de donné
+        /// </summary>
+        /// <param name="personnel"></param>
+        public void AddPersonnel(Personnel personnel)
         {
             string req = "insert into personnel(nom, prenom, tel, mail, idservice) ";
             req += "values (@nom, @prenom, @tel, @mail, @idservice)";
             access.Manager.ReqUpdate(req, new Dictionary<string, object>
             {
-                { "@nom", p.Nom },
-                { "@prenom", p.Prenom },
-                { "@tel", p.Tel },
-                { "@mail", p.Mail },
-                { "@idservice", p.IdService }
+                { "@nom", personnel.Nom },
+                { "@prenom", personnel.Prenom },
+                { "@tel", personnel.Tel },
+                { "@mail", personnel.Mail },
+                { "@idservice", personnel.IdService }
             });
         }
 
-        public void UpdPersonnel(Personnel p)
+        /// <summary>
+        /// Mettre à jour les information d'un personnel
+        /// </summary>
+        /// <param name="personnel"></param>
+        public void UpdPersonnel(Personnel personnel)
         {
             string req = "update personnel set nom=@nom, prenom=@prenom, tel=@tel, mail=@mail, idservice=@idservice ";
             req += "where idpersonnel=@idpersonnel";
             access.Manager.ReqUpdate(req, new Dictionary<string, object>
             {
-                { "@idpersonnel", p.Id },
-                { "@nom", p.Nom },
-                { "@prenom", p.Prenom },
-                { "@tel", p.Tel },
-                { "@mail", p.Mail },
-                { "@idservice", p.IdService }
+                { "@idpersonnel", personnel.Id },
+                { "@nom", personnel.Nom },
+                { "@prenom", personnel.Prenom },
+                { "@tel", personnel.Tel },
+                { "@mail", personnel.Mail },
+                { "@idservice", personnel.IdService }
             });
         }
 
         /// <summary>
-        /// Supprime un personnel et ses absences
+        /// Supprime un personnel et ses absences (si non les absence ne sont pas supprimé)
         /// </summary>
-        public void DelPersonnel(Personnel p)
+        /// <param name="personnel"></param>
+        public void DelPersonnel(Personnel personnel)
         {
             access.Manager.ReqUpdate("delete from absence where idpersonnel=@idpersonnel",
-                new Dictionary<string, object> { { "@idpersonnel", p.Id } });
+                new Dictionary<string, object> { { "@idpersonnel", personnel.Id } });
             access.Manager.ReqUpdate("delete from personnel where idpersonnel=@idpersonnel",
-                new Dictionary<string, object> { { "@idpersonnel", p.Id } });
+                new Dictionary<string, object> { { "@idpersonnel", personnel.Id } });
         }
     }
 }

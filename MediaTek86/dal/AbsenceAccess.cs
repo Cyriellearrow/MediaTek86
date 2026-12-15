@@ -9,8 +9,14 @@ namespace MediaTek86.dal
     /// </summary>
     public class AbsenceAccess
     {
+        /// <summary>
+        /// Instance unique de l'accès aux données
+        /// </summary>
         private readonly Access access = null;
 
+        /// <summary>
+        /// Constructeur pour créer l'accès aux données
+        /// </summary>
         public AbsenceAccess()
         {
             access = Access.GetInstance();
@@ -19,6 +25,7 @@ namespace MediaTek86.dal
         /// <summary>
         /// Liste des motifs
         /// </summary>
+        /// <returns>Liste des motifs</returns>
         public List<Motif> GetLesMotifs()
         {
             List<Motif> lesMotifs = new List<Motif>();
@@ -32,6 +39,7 @@ namespace MediaTek86.dal
         /// <summary>
         /// Absences d'un personnel, de la plus récente à la plus ancienne
         /// </summary>
+        /// <returns>Liste des absences</returns>
         public List<Absence> GetLesAbsences(int idPersonnel)
         {
             string req = "select a.idpersonnel, a.datedebut, a.datefin, a.idmotif, m.libelle ";
@@ -46,51 +54,64 @@ namespace MediaTek86.dal
             }
             return lesAbsences;
         }
-
-        public void AddAbsence(Absence a)
+        
+        /// <summary>
+        /// Ajoute une absence à la base de données
+        /// </summary>
+        /// <param name="absence">objet absence à ajouter</param>
+        public void AddAbsence(Absence absence)
         {
             string req = "insert into absence(idpersonnel, datedebut, datefin, idmotif) ";
             req += "values (@idpersonnel, @datedebut, @datefin, @idmotif)";
             access.Manager.ReqUpdate(req, new Dictionary<string, object>
             {
-                { "@idpersonnel", a.IdPersonnel },
-                { "@datedebut", a.DateDebut },
-                { "@datefin", a.DateFin },
-                { "@idmotif", a.IdMotif }
+                { "@idpersonnel", absence.IdPersonnel },
+                { "@datedebut", absence.DateDebut },
+                { "@datefin", absence.DateFin },
+                { "@idmotif", absence.IdMotif }
             });
         }
 
         /// <summary>
         /// Modifie une absence (identifiée par le personnel et son ancienne date de début)
         /// </summary>
-        public void UpdAbsence(Absence a, DateTime ancienneDateDebut)
+        /// <param name="absence">objet absence à modifier</param>
+        /// <param name="ancienneDateDebut">ancienne date de l'absence à modifier</param>
+        public void UpdAbsence(Absence absence, DateTime ancienneDateDebut)
         {
             string req = "update absence set datedebut=@datedebut, datefin=@datefin, idmotif=@idmotif ";
             req += "where idpersonnel=@idpersonnel and datedebut=@ancienne";
             access.Manager.ReqUpdate(req, new Dictionary<string, object>
             {
-                { "@idpersonnel", a.IdPersonnel },
-                { "@datedebut", a.DateDebut },
-                { "@datefin", a.DateFin },
-                { "@idmotif", a.IdMotif },
+                { "@idpersonnel", absence.IdPersonnel },
+                { "@datedebut", absence.DateDebut },
+                { "@datefin", absence.DateFin },
+                { "@idmotif", absence.IdMotif },
                 { "@ancienne", ancienneDateDebut }
             });
         }
 
-        public void DelAbsence(Absence a)
+        /// <summary>
+        /// Supprime une absence d'un personnel
+        /// </summary>
+        /// <param name="absence"></param>
+        public void DelAbsence(Absence absence)
         {
             string req = "delete from absence where idpersonnel=@idpersonnel and datedebut=@datedebut";
             access.Manager.ReqUpdate(req, new Dictionary<string, object>
             {
-                { "@idpersonnel", a.IdPersonnel },
-                { "@datedebut", a.DateDebut }
+                { "@idpersonnel", absence.IdPersonnel },
+                { "@datedebut", absence.DateDebut }
             });
         }
 
         /// <summary>
         /// Vrai si une autre absence du personnel chevauche la période donnée.
-        /// ancienneDateDebut : en modification, absence en cours de modification à ignorer.
         /// </summary>
+        /// /// <param name="idPersonnel">ID du personnel</param>
+        /// <param name="debut">date de début de la période à vérifier</param>
+        /// <param name="fin">date de fin de la période à vérifier</param>
+        /// <param name="ancienneDateDebut">Ancienne date de l'absence à modifier</param>
         public bool ChevauchementExiste(int idPersonnel, DateTime debut, DateTime fin, DateTime? ancienneDateDebut)
         {
             string req = "select count(*) from absence where idpersonnel=@idpersonnel ";
