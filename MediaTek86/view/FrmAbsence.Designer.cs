@@ -32,19 +32,19 @@
             this.btnAbsSupprimer = new System.Windows.Forms.Button();
             this.btnAbsModifier = new System.Windows.Forms.Button();
             this.btnAbsAjouter = new System.Windows.Forms.Button();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.gbAjouterPersonnel = new System.Windows.Forms.GroupBox();
+            this.dgvAbsences = new System.Windows.Forms.DataGridView();
+            this.gbAjouterABS = new System.Windows.Forms.GroupBox();
+            this.cbMotif = new System.Windows.Forms.ComboBox();
+            this.lbMotif = new System.Windows.Forms.Label();
+            this.dtpFin = new System.Windows.Forms.DateTimePicker();
+            this.dtpDebut = new System.Windows.Forms.DateTimePicker();
             this.btnAbsAnnuler = new System.Windows.Forms.Button();
             this.btnAbsEnregistrer = new System.Windows.Forms.Button();
             this.lbFin = new System.Windows.Forms.Label();
             this.lbDebut = new System.Windows.Forms.Label();
-            this.dateTimePicker1 = new System.Windows.Forms.DateTimePicker();
-            this.dateTimePicker2 = new System.Windows.Forms.DateTimePicker();
-            this.lbMotif = new System.Windows.Forms.Label();
-            this.cbMotif = new System.Windows.Forms.ComboBox();
             this.gbabsence.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
-            this.gbAjouterPersonnel.SuspendLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAbsences)).BeginInit();
+            this.gbAjouterABS.SuspendLayout();
             this.SuspendLayout();
             // 
             // gbabsence
@@ -52,7 +52,7 @@
             this.gbabsence.Controls.Add(this.btnAbsSupprimer);
             this.gbabsence.Controls.Add(this.btnAbsModifier);
             this.gbabsence.Controls.Add(this.btnAbsAjouter);
-            this.gbabsence.Controls.Add(this.dataGridView1);
+            this.gbabsence.Controls.Add(this.dgvAbsences);
             this.gbabsence.Location = new System.Drawing.Point(12, 22);
             this.gbabsence.Name = "gbabsence";
             this.gbabsence.Size = new System.Drawing.Size(767, 307);
@@ -87,32 +87,63 @@
             this.btnAbsAjouter.Text = "ajouter";
             this.btnAbsAjouter.UseVisualStyleBackColor = true;
             // 
-            // dataGridView1
+            // dgvAbsences
             // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(8, 21);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(745, 234);
-            this.dataGridView1.TabIndex = 0;
+            this.dgvAbsences.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvAbsences.Location = new System.Drawing.Point(8, 21);
+            this.dgvAbsences.Name = "dgvAbsences";
+            this.dgvAbsences.RowHeadersWidth = 51;
+            this.dgvAbsences.RowTemplate.Height = 24;
+            this.dgvAbsences.Size = new System.Drawing.Size(745, 234);
+            this.dgvAbsences.TabIndex = 0;
             // 
-            // gbAjouterPersonnel
+            // gbAjouterABS
             // 
-            this.gbAjouterPersonnel.Controls.Add(this.cbMotif);
-            this.gbAjouterPersonnel.Controls.Add(this.lbMotif);
-            this.gbAjouterPersonnel.Controls.Add(this.dateTimePicker2);
-            this.gbAjouterPersonnel.Controls.Add(this.dateTimePicker1);
-            this.gbAjouterPersonnel.Controls.Add(this.btnAbsAnnuler);
-            this.gbAjouterPersonnel.Controls.Add(this.btnAbsEnregistrer);
-            this.gbAjouterPersonnel.Controls.Add(this.lbFin);
-            this.gbAjouterPersonnel.Controls.Add(this.lbDebut);
-            this.gbAjouterPersonnel.Location = new System.Drawing.Point(12, 335);
-            this.gbAjouterPersonnel.Name = "gbAjouterPersonnel";
-            this.gbAjouterPersonnel.Size = new System.Drawing.Size(767, 160);
-            this.gbAjouterPersonnel.TabIndex = 6;
-            this.gbAjouterPersonnel.TabStop = false;
-            this.gbAjouterPersonnel.Text = "ajouter absence";
+            this.gbAjouterABS.Controls.Add(this.cbMotif);
+            this.gbAjouterABS.Controls.Add(this.lbMotif);
+            this.gbAjouterABS.Controls.Add(this.dtpFin);
+            this.gbAjouterABS.Controls.Add(this.dtpDebut);
+            this.gbAjouterABS.Controls.Add(this.btnAbsAnnuler);
+            this.gbAjouterABS.Controls.Add(this.btnAbsEnregistrer);
+            this.gbAjouterABS.Controls.Add(this.lbFin);
+            this.gbAjouterABS.Controls.Add(this.lbDebut);
+            this.gbAjouterABS.Location = new System.Drawing.Point(12, 335);
+            this.gbAjouterABS.Name = "gbAjouterABS";
+            this.gbAjouterABS.Size = new System.Drawing.Size(767, 160);
+            this.gbAjouterABS.TabIndex = 6;
+            this.gbAjouterABS.TabStop = false;
+            this.gbAjouterABS.Text = "ajouter absence";
+            // 
+            // cbMotif
+            // 
+            this.cbMotif.FormattingEnabled = true;
+            this.cbMotif.Location = new System.Drawing.Point(62, 71);
+            this.cbMotif.Name = "cbMotif";
+            this.cbMotif.Size = new System.Drawing.Size(228, 24);
+            this.cbMotif.TabIndex = 13;
+            // 
+            // lbMotif
+            // 
+            this.lbMotif.AutoSize = true;
+            this.lbMotif.Location = new System.Drawing.Point(15, 74);
+            this.lbMotif.Name = "lbMotif";
+            this.lbMotif.Size = new System.Drawing.Size(35, 16);
+            this.lbMotif.TabIndex = 12;
+            this.lbMotif.Text = "motif";
+            // 
+            // dtpFin
+            // 
+            this.dtpFin.Location = new System.Drawing.Point(344, 34);
+            this.dtpFin.Name = "dtpFin";
+            this.dtpFin.Size = new System.Drawing.Size(228, 22);
+            this.dtpFin.TabIndex = 11;
+            // 
+            // dtpDebut
+            // 
+            this.dtpDebut.Location = new System.Drawing.Point(62, 34);
+            this.dtpDebut.Name = "dtpDebut";
+            this.dtpDebut.Size = new System.Drawing.Size(228, 22);
+            this.dtpDebut.TabIndex = 10;
             // 
             // btnAbsAnnuler
             // 
@@ -150,50 +181,19 @@
             this.lbDebut.TabIndex = 0;
             this.lbDebut.Text = "debut";
             // 
-            // dateTimePicker1
-            // 
-            this.dateTimePicker1.Location = new System.Drawing.Point(62, 34);
-            this.dateTimePicker1.Name = "dateTimePicker1";
-            this.dateTimePicker1.Size = new System.Drawing.Size(228, 22);
-            this.dateTimePicker1.TabIndex = 10;
-            // 
-            // dateTimePicker2
-            // 
-            this.dateTimePicker2.Location = new System.Drawing.Point(344, 34);
-            this.dateTimePicker2.Name = "dateTimePicker2";
-            this.dateTimePicker2.Size = new System.Drawing.Size(228, 22);
-            this.dateTimePicker2.TabIndex = 11;
-            // 
-            // lbMotif
-            // 
-            this.lbMotif.AutoSize = true;
-            this.lbMotif.Location = new System.Drawing.Point(15, 74);
-            this.lbMotif.Name = "lbMotif";
-            this.lbMotif.Size = new System.Drawing.Size(35, 16);
-            this.lbMotif.TabIndex = 12;
-            this.lbMotif.Text = "motif";
-            // 
-            // cbMotif
-            // 
-            this.cbMotif.FormattingEnabled = true;
-            this.cbMotif.Location = new System.Drawing.Point(62, 71);
-            this.cbMotif.Name = "cbMotif";
-            this.cbMotif.Size = new System.Drawing.Size(228, 24);
-            this.cbMotif.TabIndex = 13;
-            // 
             // FrmAbsence
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 505);
-            this.Controls.Add(this.gbAjouterPersonnel);
+            this.Controls.Add(this.gbAjouterABS);
             this.Controls.Add(this.gbabsence);
             this.Name = "FrmAbsence";
             this.Text = "FrmAbsence";
             this.gbabsence.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
-            this.gbAjouterPersonnel.ResumeLayout(false);
-            this.gbAjouterPersonnel.PerformLayout();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvAbsences)).EndInit();
+            this.gbAjouterABS.ResumeLayout(false);
+            this.gbAjouterABS.PerformLayout();
             this.ResumeLayout(false);
 
         }
@@ -204,15 +204,15 @@
         private System.Windows.Forms.Button btnAbsSupprimer;
         private System.Windows.Forms.Button btnAbsModifier;
         private System.Windows.Forms.Button btnAbsAjouter;
-        private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.GroupBox gbAjouterPersonnel;
+        private System.Windows.Forms.DataGridView dgvAbsences;
+        private System.Windows.Forms.GroupBox gbAjouterABS;
         private System.Windows.Forms.Button btnAbsAnnuler;
         private System.Windows.Forms.Button btnAbsEnregistrer;
         private System.Windows.Forms.Label lbFin;
         private System.Windows.Forms.Label lbDebut;
         private System.Windows.Forms.Label lbMotif;
-        private System.Windows.Forms.DateTimePicker dateTimePicker2;
-        private System.Windows.Forms.DateTimePicker dateTimePicker1;
+        private System.Windows.Forms.DateTimePicker dtpFin;
+        private System.Windows.Forms.DateTimePicker dtpDebut;
         private System.Windows.Forms.ComboBox cbMotif;
     }
 }

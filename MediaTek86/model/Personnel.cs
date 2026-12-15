@@ -6,7 +6,28 @@ using System.Threading.Tasks;
 
 namespace MediaTek86.model
 {
-    internal class Personnel
+    /// <summary>
+    /// Classe métier interne pour mémoriser les informations du personnel
+    /// </summary>
+    public class Personnel
     {
+        public int Id { get; }
+        public string Nom { get; set; }
+        public string Prenom { get; set; }
+        public string Tel { get; set; }
+        public string Mail { get; set; }
+        public int IdService { get; set; }
+        public string NomService { get; set; }
+
+        public Personnel(int id, string nom, string prenom, string tel, string mail, int idService, string nomService = "")
+        {
+            Id = id;
+            Nom = nom;
+            Prenom = prenom;
+            Tel = tel;
+            Mail = mail;
+            IdService = idService;
+            NomService = nomService;
+        }
     }
 }

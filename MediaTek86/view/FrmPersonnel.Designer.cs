@@ -29,26 +29,26 @@
         private void InitializeComponent()
         {
             this.gbpersonnels = new System.Windows.Forms.GroupBox();
-            this.dataGridView1 = new System.Windows.Forms.DataGridView();
-            this.btnAjouter = new System.Windows.Forms.Button();
-            this.btnModifier = new System.Windows.Forms.Button();
-            this.btnSupprimer = new System.Windows.Forms.Button();
             this.btnAbsence = new System.Windows.Forms.Button();
+            this.btnSupprimer = new System.Windows.Forms.Button();
+            this.btnModifier = new System.Windows.Forms.Button();
+            this.btnAjouter = new System.Windows.Forms.Button();
+            this.dgvPersonnels = new System.Windows.Forms.DataGridView();
             this.gbAjouterPersonnel = new System.Windows.Forms.GroupBox();
-            this.lbNom = new System.Windows.Forms.Label();
-            this.lbPrenom = new System.Windows.Forms.Label();
-            this.lbmail = new System.Windows.Forms.Label();
-            this.lbTel = new System.Windows.Forms.Label();
-            this.lbService = new System.Windows.Forms.Label();
-            this.btnenregistrer = new System.Windows.Forms.Button();
-            this.btnAnnuler = new System.Windows.Forms.Button();
-            this.txtNom = new System.Windows.Forms.TextBox();
-            this.txtPrenom = new System.Windows.Forms.TextBox();
-            this.txtMail = new System.Windows.Forms.TextBox();
+            this.cbService = new System.Windows.Forms.ComboBox();
             this.txtTel = new System.Windows.Forms.TextBox();
-            this.cbProfil = new System.Windows.Forms.ComboBox();
+            this.txtMail = new System.Windows.Forms.TextBox();
+            this.txtPrenom = new System.Windows.Forms.TextBox();
+            this.txtNom = new System.Windows.Forms.TextBox();
+            this.btnAnnuler = new System.Windows.Forms.Button();
+            this.btnenregistrer = new System.Windows.Forms.Button();
+            this.lbService = new System.Windows.Forms.Label();
+            this.lbTel = new System.Windows.Forms.Label();
+            this.lbmail = new System.Windows.Forms.Label();
+            this.lbPrenom = new System.Windows.Forms.Label();
+            this.lbNom = new System.Windows.Forms.Label();
             this.gbpersonnels.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPersonnels)).BeginInit();
             this.gbAjouterPersonnel.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -58,50 +58,13 @@
             this.gbpersonnels.Controls.Add(this.btnSupprimer);
             this.gbpersonnels.Controls.Add(this.btnModifier);
             this.gbpersonnels.Controls.Add(this.btnAjouter);
-            this.gbpersonnels.Controls.Add(this.dataGridView1);
+            this.gbpersonnels.Controls.Add(this.dgvPersonnels);
             this.gbpersonnels.Location = new System.Drawing.Point(15, 13);
             this.gbpersonnels.Name = "gbpersonnels";
             this.gbpersonnels.Size = new System.Drawing.Size(767, 307);
             this.gbpersonnels.TabIndex = 0;
             this.gbpersonnels.TabStop = false;
             this.gbpersonnels.Text = "personnels";
-            // 
-            // dataGridView1
-            // 
-            this.dataGridView1.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            this.dataGridView1.Location = new System.Drawing.Point(8, 21);
-            this.dataGridView1.Name = "dataGridView1";
-            this.dataGridView1.RowHeadersWidth = 51;
-            this.dataGridView1.RowTemplate.Height = 24;
-            this.dataGridView1.Size = new System.Drawing.Size(745, 234);
-            this.dataGridView1.TabIndex = 0;
-            // 
-            // btnAjouter
-            // 
-            this.btnAjouter.Location = new System.Drawing.Point(7, 266);
-            this.btnAjouter.Name = "btnAjouter";
-            this.btnAjouter.Size = new System.Drawing.Size(95, 25);
-            this.btnAjouter.TabIndex = 1;
-            this.btnAjouter.Text = "ajouter";
-            this.btnAjouter.UseVisualStyleBackColor = true;
-            // 
-            // btnModifier
-            // 
-            this.btnModifier.Location = new System.Drawing.Point(108, 266);
-            this.btnModifier.Name = "btnModifier";
-            this.btnModifier.Size = new System.Drawing.Size(95, 25);
-            this.btnModifier.TabIndex = 2;
-            this.btnModifier.Text = "modifier";
-            this.btnModifier.UseVisualStyleBackColor = true;
-            // 
-            // btnSupprimer
-            // 
-            this.btnSupprimer.Location = new System.Drawing.Point(209, 266);
-            this.btnSupprimer.Name = "btnSupprimer";
-            this.btnSupprimer.Size = new System.Drawing.Size(95, 25);
-            this.btnSupprimer.TabIndex = 3;
-            this.btnSupprimer.Text = "supprimer";
-            this.btnSupprimer.UseVisualStyleBackColor = true;
             // 
             // btnAbsence
             // 
@@ -112,9 +75,46 @@
             this.btnAbsence.Text = "absence";
             this.btnAbsence.UseVisualStyleBackColor = true;
             // 
+            // btnSupprimer
+            // 
+            this.btnSupprimer.Location = new System.Drawing.Point(209, 266);
+            this.btnSupprimer.Name = "btnSupprimer";
+            this.btnSupprimer.Size = new System.Drawing.Size(95, 25);
+            this.btnSupprimer.TabIndex = 3;
+            this.btnSupprimer.Text = "supprimer";
+            this.btnSupprimer.UseVisualStyleBackColor = true;
+            // 
+            // btnModifier
+            // 
+            this.btnModifier.Location = new System.Drawing.Point(108, 266);
+            this.btnModifier.Name = "btnModifier";
+            this.btnModifier.Size = new System.Drawing.Size(95, 25);
+            this.btnModifier.TabIndex = 2;
+            this.btnModifier.Text = "modifier";
+            this.btnModifier.UseVisualStyleBackColor = true;
+            // 
+            // btnAjouter
+            // 
+            this.btnAjouter.Location = new System.Drawing.Point(7, 266);
+            this.btnAjouter.Name = "btnAjouter";
+            this.btnAjouter.Size = new System.Drawing.Size(95, 25);
+            this.btnAjouter.TabIndex = 1;
+            this.btnAjouter.Text = "ajouter";
+            this.btnAjouter.UseVisualStyleBackColor = true;
+            // 
+            // dgvPersonnels
+            // 
+            this.dgvPersonnels.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
+            this.dgvPersonnels.Location = new System.Drawing.Point(8, 21);
+            this.dgvPersonnels.Name = "dgvPersonnels";
+            this.dgvPersonnels.RowHeadersWidth = 51;
+            this.dgvPersonnels.RowTemplate.Height = 24;
+            this.dgvPersonnels.Size = new System.Drawing.Size(745, 234);
+            this.dgvPersonnels.TabIndex = 0;
+            // 
             // gbAjouterPersonnel
             // 
-            this.gbAjouterPersonnel.Controls.Add(this.cbProfil);
+            this.gbAjouterPersonnel.Controls.Add(this.cbService);
             this.gbAjouterPersonnel.Controls.Add(this.txtTel);
             this.gbAjouterPersonnel.Controls.Add(this.txtMail);
             this.gbAjouterPersonnel.Controls.Add(this.txtPrenom);
@@ -133,59 +133,45 @@
             this.gbAjouterPersonnel.TabStop = false;
             this.gbAjouterPersonnel.Text = "ajouter personnel";
             // 
-            // lbNom
+            // cbService
             // 
-            this.lbNom.AutoSize = true;
-            this.lbNom.Location = new System.Drawing.Point(15, 37);
-            this.lbNom.Name = "lbNom";
-            this.lbNom.Size = new System.Drawing.Size(36, 16);
-            this.lbNom.TabIndex = 0;
-            this.lbNom.Text = "Nom";
+            this.cbService.FormattingEnabled = true;
+            this.cbService.Location = new System.Drawing.Point(441, 95);
+            this.cbService.Name = "cbService";
+            this.cbService.Size = new System.Drawing.Size(147, 24);
+            this.cbService.TabIndex = 11;
             // 
-            // lbPrenom
+            // txtTel
             // 
-            this.lbPrenom.AutoSize = true;
-            this.lbPrenom.Location = new System.Drawing.Point(15, 66);
-            this.lbPrenom.Name = "lbPrenom";
-            this.lbPrenom.Size = new System.Drawing.Size(53, 16);
-            this.lbPrenom.TabIndex = 1;
-            this.lbPrenom.Text = "prenom";
+            this.txtTel.Location = new System.Drawing.Point(441, 62);
+            this.txtTel.MaxLength = 15;
+            this.txtTel.Name = "txtTel";
+            this.txtTel.Size = new System.Drawing.Size(147, 22);
+            this.txtTel.TabIndex = 10;
             // 
-            // lbmail
+            // txtMail
             // 
-            this.lbmail.AutoSize = true;
-            this.lbmail.Location = new System.Drawing.Point(391, 37);
-            this.lbmail.Name = "lbmail";
-            this.lbmail.Size = new System.Drawing.Size(32, 16);
-            this.lbmail.TabIndex = 2;
-            this.lbmail.Text = "mail";
+            this.txtMail.Location = new System.Drawing.Point(441, 34);
+            this.txtMail.MaxLength = 128;
+            this.txtMail.Name = "txtMail";
+            this.txtMail.Size = new System.Drawing.Size(291, 22);
+            this.txtMail.TabIndex = 9;
             // 
-            // lbTel
+            // txtPrenom
             // 
-            this.lbTel.AutoSize = true;
-            this.lbTel.Location = new System.Drawing.Point(391, 66);
-            this.lbTel.Name = "lbTel";
-            this.lbTel.Size = new System.Drawing.Size(21, 16);
-            this.lbTel.TabIndex = 3;
-            this.lbTel.Text = "tel";
+            this.txtPrenom.Location = new System.Drawing.Point(69, 63);
+            this.txtPrenom.MaxLength = 50;
+            this.txtPrenom.Name = "txtPrenom";
+            this.txtPrenom.Size = new System.Drawing.Size(291, 22);
+            this.txtPrenom.TabIndex = 8;
             // 
-            // lbService
+            // txtNom
             // 
-            this.lbService.AutoSize = true;
-            this.lbService.Location = new System.Drawing.Point(391, 98);
-            this.lbService.Name = "lbService";
-            this.lbService.Size = new System.Drawing.Size(51, 16);
-            this.lbService.TabIndex = 4;
-            this.lbService.Text = "service";
-            // 
-            // btnenregistrer
-            // 
-            this.btnenregistrer.Location = new System.Drawing.Point(18, 130);
-            this.btnenregistrer.Name = "btnenregistrer";
-            this.btnenregistrer.Size = new System.Drawing.Size(109, 24);
-            this.btnenregistrer.TabIndex = 5;
-            this.btnenregistrer.Text = "enregistrer";
-            this.btnenregistrer.UseVisualStyleBackColor = true;
+            this.txtNom.Location = new System.Drawing.Point(69, 34);
+            this.txtNom.MaxLength = 50;
+            this.txtNom.Name = "txtNom";
+            this.txtNom.Size = new System.Drawing.Size(291, 22);
+            this.txtNom.TabIndex = 7;
             // 
             // btnAnnuler
             // 
@@ -196,45 +182,59 @@
             this.btnAnnuler.Text = "annuler";
             this.btnAnnuler.UseVisualStyleBackColor = true;
             // 
-            // txtNom
+            // btnenregistrer
             // 
-            this.txtNom.Location = new System.Drawing.Point(69, 34);
-            this.txtNom.MaxLength = 50;
-            this.txtNom.Name = "txtNom";
-            this.txtNom.Size = new System.Drawing.Size(291, 22);
-            this.txtNom.TabIndex = 7;
+            this.btnenregistrer.Location = new System.Drawing.Point(18, 130);
+            this.btnenregistrer.Name = "btnenregistrer";
+            this.btnenregistrer.Size = new System.Drawing.Size(109, 24);
+            this.btnenregistrer.TabIndex = 5;
+            this.btnenregistrer.Text = "enregistrer";
+            this.btnenregistrer.UseVisualStyleBackColor = true;
             // 
-            // txtPrenom
+            // lbService
             // 
-            this.txtPrenom.Location = new System.Drawing.Point(69, 63);
-            this.txtPrenom.MaxLength = 50;
-            this.txtPrenom.Name = "txtPrenom";
-            this.txtPrenom.Size = new System.Drawing.Size(291, 22);
-            this.txtPrenom.TabIndex = 8;
+            this.lbService.AutoSize = true;
+            this.lbService.Location = new System.Drawing.Point(391, 98);
+            this.lbService.Name = "lbService";
+            this.lbService.Size = new System.Drawing.Size(51, 16);
+            this.lbService.TabIndex = 4;
+            this.lbService.Text = "service";
             // 
-            // txtMail
+            // lbTel
             // 
-            this.txtMail.Location = new System.Drawing.Point(441, 34);
-            this.txtMail.MaxLength = 128;
-            this.txtMail.Name = "txtMail";
-            this.txtMail.Size = new System.Drawing.Size(291, 22);
-            this.txtMail.TabIndex = 9;
+            this.lbTel.AutoSize = true;
+            this.lbTel.Location = new System.Drawing.Point(391, 66);
+            this.lbTel.Name = "lbTel";
+            this.lbTel.Size = new System.Drawing.Size(21, 16);
+            this.lbTel.TabIndex = 3;
+            this.lbTel.Text = "tel";
             // 
-            // txtTel
+            // lbmail
             // 
-            this.txtTel.Location = new System.Drawing.Point(441, 62);
-            this.txtTel.MaxLength = 15;
-            this.txtTel.Name = "txtTel";
-            this.txtTel.Size = new System.Drawing.Size(147, 22);
-            this.txtTel.TabIndex = 10;
+            this.lbmail.AutoSize = true;
+            this.lbmail.Location = new System.Drawing.Point(391, 37);
+            this.lbmail.Name = "lbmail";
+            this.lbmail.Size = new System.Drawing.Size(32, 16);
+            this.lbmail.TabIndex = 2;
+            this.lbmail.Text = "mail";
             // 
-            // cbProfil
+            // lbPrenom
             // 
-            this.cbProfil.FormattingEnabled = true;
-            this.cbProfil.Location = new System.Drawing.Point(441, 95);
-            this.cbProfil.Name = "cbProfil";
-            this.cbProfil.Size = new System.Drawing.Size(147, 24);
-            this.cbProfil.TabIndex = 11;
+            this.lbPrenom.AutoSize = true;
+            this.lbPrenom.Location = new System.Drawing.Point(15, 66);
+            this.lbPrenom.Name = "lbPrenom";
+            this.lbPrenom.Size = new System.Drawing.Size(53, 16);
+            this.lbPrenom.TabIndex = 1;
+            this.lbPrenom.Text = "prenom";
+            // 
+            // lbNom
+            // 
+            this.lbNom.AutoSize = true;
+            this.lbNom.Location = new System.Drawing.Point(15, 37);
+            this.lbNom.Name = "lbNom";
+            this.lbNom.Size = new System.Drawing.Size(36, 16);
+            this.lbNom.TabIndex = 0;
+            this.lbNom.Text = "Nom";
             // 
             // FrmPersonnel
             // 
@@ -246,7 +246,7 @@
             this.Name = "FrmPersonnel";
             this.Text = "FrmPersonnel";
             this.gbpersonnels.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dataGridView1)).EndInit();
+            ((System.ComponentModel.ISupportInitialize)(this.dgvPersonnels)).EndInit();
             this.gbAjouterPersonnel.ResumeLayout(false);
             this.gbAjouterPersonnel.PerformLayout();
             this.ResumeLayout(false);
@@ -261,8 +261,8 @@
         private System.Windows.Forms.Button btnSupprimer;
         private System.Windows.Forms.Button btnModifier;
         private System.Windows.Forms.Button btnAjouter;
-        private System.Windows.Forms.DataGridView dataGridView1;
-        private System.Windows.Forms.ComboBox cbProfil;
+        private System.Windows.Forms.DataGridView dgvPersonnels;
+        private System.Windows.Forms.ComboBox cbService;
         private System.Windows.Forms.TextBox txtTel;
         private System.Windows.Forms.TextBox txtMail;
         private System.Windows.Forms.TextBox txtPrenom;
