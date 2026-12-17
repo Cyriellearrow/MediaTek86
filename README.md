@@ -14,19 +14,21 @@ L'accès à l'application est réservé au responsable, avec un login et un mot 
 
 ### Structure de la BDD
 La BDD est au format MySQL. Voici le MCD :<br>
-![MCD](images/MediaTek86-mcd.jpg)
+![MCD](image/MediaTek86-mcd.jpg)
 
 La BDD contient aussi la table 'responsable' (login, pwd), utilisée pour l'authentification. Le mot de passe est haché en SHA2-256.
 
 ### Interface et fonctionnalités
 #### Authentification
-![Fenêtre d'authentification](images/connection.png)
+![Fenêtre d'authentification](image/connection.png)
 
 #### Gestion du personnel
-![Fenêtre du personnel](images/fenetre_personnel.png)
+![Fenêtre du personnel](image/fenetre_personnel.png)
 
 #### Gestion des absences
-![Fenêtre des absences](images/fenetre_absence.png)
+![Fenêtre des absences](image/fenetre_absence.png)
+#### Video tutorial
+(https://drive.google.com/file/d/1-O6bOOpGlc9SxtFEQbZE7kkdY6OqKyEi/view?usp=sharing).
 
 L'application permet de :<br>
 . se connecter avec le compte du responsable ;<br>
