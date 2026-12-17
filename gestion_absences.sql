@@ -1,86 +1,52 @@
--- Script complet de la base de données gestion_absences (application MediaTek86)
--- Attention : les tables existantes sont supprimées puis recréées
+-- phpMyAdmin SQL Dump
+-- version 5.2.3
+-- https://www.phpmyadmin.net/
+--
+-- Hôte : 127.0.0.1:3306
+-- Généré le : jeu. 17 déc. 2026
+-- Version du serveur : 8.4.7
+-- Version de PHP : 8.3.28
 
-SET NAMES utf8mb4;
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
 
-CREATE DATABASE IF NOT EXISTS gestion_absences CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
-USE gestion_absences;
 
--- utilisateur utilisé par l'application (voir Access.cs)
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Base de données : `gestion_absences`
+--
+CREATE DATABASE IF NOT EXISTS `gestion_absences` DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 CREATE USER IF NOT EXISTS 'user_absences'@'localhost' IDENTIFIED BY 'MotDePasseApp2026';
-GRANT SELECT, INSERT, UPDATE, DELETE ON gestion_absences.* TO 'user_absences'@'localhost';
+GRANT USAGE ON *.* TO 'user_absences'@'localhost';
+GRANT SELECT, INSERT, UPDATE, DELETE ON `gestion_absences`.* TO 'user_absences'@'localhost';
+USE `gestion_absences`;
 
-DROP TABLE IF EXISTS absence;
-DROP TABLE IF EXISTS personnel;
-DROP TABLE IF EXISTS service;
-DROP TABLE IF EXISTS motif;
-DROP TABLE IF EXISTS responsable;
+SET FOREIGN_KEY_CHECKS = 0;
 
-CREATE TABLE service (
-  idservice INT NOT NULL AUTO_INCREMENT,
-  nom VARCHAR(50) NOT NULL,
-  PRIMARY KEY (idservice)
-) ENGINE=InnoDB;
+-- --------------------------------------------------------
 
-CREATE TABLE motif (
-  idmotif INT NOT NULL AUTO_INCREMENT,
-  libelle VARCHAR(128) NOT NULL,
-  PRIMARY KEY (idmotif)
-) ENGINE=InnoDB;
+--
+-- Structure de la table `absence`
+--
 
-CREATE TABLE personnel (
-  idpersonnel INT NOT NULL AUTO_INCREMENT,
-  nom VARCHAR(50) NOT NULL,
-  prenom VARCHAR(50) NOT NULL,
-  tel VARCHAR(15) NOT NULL,
-  mail VARCHAR(128) NOT NULL,
-  idservice INT NOT NULL,
-  PRIMARY KEY (idpersonnel),
-  FOREIGN KEY (idservice) REFERENCES service (idservice)
-) ENGINE=InnoDB;
+DROP TABLE IF EXISTS `absence`;
+CREATE TABLE IF NOT EXISTS `absence` (
+  `idpersonnel` int NOT NULL,
+  `datedebut` datetime NOT NULL,
+  `datefin` datetime NOT NULL,
+  `idmotif` int NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci;
 
-CREATE TABLE absence (
-  idpersonnel INT NOT NULL,
-  datedebut DATETIME NOT NULL,
-  datefin DATETIME NOT NULL,
-  idmotif INT NOT NULL,
-  PRIMARY KEY (idpersonnel, datedebut),
-  FOREIGN KEY (idpersonnel) REFERENCES personnel (idpersonnel),
-  FOREIGN KEY (idmotif) REFERENCES motif (idmotif)
-) ENGINE=InnoDB;
+--
+-- Déchargement des données de la table `absence`
+--
 
-CREATE TABLE responsable (
-  login VARCHAR(64) NOT NULL,
-  pwd VARCHAR(64) NOT NULL
-) ENGINE=InnoDB;
-
-INSERT INTO responsable (login, pwd) VALUES
-('admin_rh', '059a50ce956b7ec61527c7ecc0c55b5a009dc54ab4acddce8852b46baa2aba30');
-
-INSERT INTO service (idservice, nom) VALUES
-(1, 'administratif'),
-(2, 'médiation culturelle'),
-(3, 'prêt');
-
-INSERT INTO motif (idmotif, libelle) VALUES
-(1, 'vacances'),
-(2, 'maladie'),
-(3, 'motif familial'),
-(4, 'congé parental');
-
-INSERT INTO personnel (idpersonnel, nom, prenom, tel, mail, idservice) VALUES
-(1, 'Martin', 'Julie', '0600000001', 'julie.martin@mediatek86.fr', 1),
-(2, 'Bernard', 'Lucas', '0600000002', 'lucas.bernard@mediatek86.fr', 2),
-(3, 'Dubois', 'Emma', '0600000003', 'emma.dubois@mediatek86.fr', 3),
-(4, 'Petit', 'Hugo', '0600000004', 'hugo.petit@mediatek86.fr', 1),
-(5, 'Robert', 'Chloé', '0600000005', 'chloe.robert@mediatek86.fr', 2),
-(6, 'Richard', 'Nathan', '0600000006', 'nathan.richard@mediatek86.fr', 3),
-(7, 'Durand', 'Léa', '0600000007', 'lea.durand@mediatek86.fr', 1),
-(8, 'Leroy', 'Thomas', '0600000008', 'thomas.leroy@mediatek86.fr', 2),
-(9, 'Moreau', 'Camille', '0600000009', 'camille.moreau@mediatek86.fr', 3),
-(10, 'Simon', 'Antoine', '0600000010', 'antoine.simon@mediatek86.fr', 1);
-
-INSERT INTO absence (idpersonnel, datedebut, datefin, idmotif) VALUES
+INSERT INTO `absence` (`idpersonnel`, `datedebut`, `datefin`, `idmotif`) VALUES
 (1, '2025-02-04 00:00:00', '2025-02-06 00:00:00', 3),
 (1, '2025-07-08 00:00:00', '2025-07-19 00:00:00', 1),
 (1, '2025-11-04 00:00:00', '2025-11-05 00:00:00', 2),
@@ -131,3 +97,173 @@ INSERT INTO absence (idpersonnel, datedebut, datefin, idmotif) VALUES
 (10, '2025-11-13 00:00:00', '2025-11-14 00:00:00', 2),
 (10, '2026-04-16 00:00:00', '2026-04-20 00:00:00', 4),
 (10, '2026-08-13 00:00:00', '2026-08-26 00:00:00', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `motif`
+--
+
+DROP TABLE IF EXISTS `motif`;
+CREATE TABLE IF NOT EXISTS `motif` (
+  `idmotif` int NOT NULL,
+  `libelle` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `motif`
+--
+
+INSERT INTO `motif` (`idmotif`, `libelle`) VALUES
+(1, 'vacances'),
+(2, 'maladie'),
+(3, 'motif familial'),
+(4, 'congé parental');
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `personnel`
+--
+
+DROP TABLE IF EXISTS `personnel`;
+CREATE TABLE IF NOT EXISTS `personnel` (
+  `idpersonnel` int NOT NULL,
+  `nom` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `prenom` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `tel` varchar(15) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `mail` varchar(128) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `idservice` int NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `personnel`
+--
+
+INSERT INTO `personnel` (`idpersonnel`, `nom`, `prenom`, `tel`, `mail`, `idservice`) VALUES
+(1, 'Martin', 'Julie', '0600000001', 'julie.martin@mediatek86.fr', 1),
+(2, 'Bernard', 'Lucas', '0600000002', 'lucas.bernard@mediatek86.fr', 2),
+(3, 'Dubois', 'Emma', '0600000003', 'emma.dubois@mediatek86.fr', 3),
+(4, 'Petit', 'Hugo', '0600000004', 'hugo.petit@mediatek86.fr', 1),
+(5, 'Robert', 'Chloé', '0600000005', 'chloe.robert@mediatek86.fr', 2),
+(6, 'Richard', 'Nathan', '0600000006', 'nathan.richard@mediatek86.fr', 3),
+(7, 'Durand', 'Léa', '0600000007', 'lea.durand@mediatek86.fr', 1),
+(8, 'Leroy', 'Thomas', '0600000008', 'thomas.leroy@mediatek86.fr', 2),
+(9, 'Moreau', 'Camille', '0600000009', 'camille.moreau@mediatek86.fr', 3),
+(10, 'Simon', 'Antoine', '0600000010', 'antoine.simon@mediatek86.fr', 1);
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `responsable`
+--
+
+DROP TABLE IF EXISTS `responsable`;
+CREATE TABLE IF NOT EXISTS `responsable` (
+  `login` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL,
+  `pwd` varchar(64) COLLATE utf8mb4_unicode_ci NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `responsable`
+--
+
+INSERT INTO `responsable` (`login`, `pwd`) VALUES
+('admin_rh', '059a50ce956b7ec61527c7ecc0c55b5a009dc54ab4acddce8852b46baa2aba30');
+
+-- --------------------------------------------------------
+
+--
+-- Structure de la table `service`
+--
+
+DROP TABLE IF EXISTS `service`;
+CREATE TABLE IF NOT EXISTS `service` (
+  `idservice` int NOT NULL,
+  `nom` varchar(50) COLLATE utf8mb4_unicode_ci NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+--
+-- Déchargement des données de la table `service`
+--
+
+INSERT INTO `service` (`idservice`, `nom`) VALUES
+(1, 'administratif'),
+(2, 'médiation culturelle'),
+(3, 'prêt');
+
+--
+-- Index pour les tables déchargées
+--
+
+--
+-- Index pour la table `absence`
+--
+ALTER TABLE `absence`
+  ADD PRIMARY KEY (`idpersonnel`,`datedebut`),
+  ADD KEY `idmotif` (`idmotif`);
+
+--
+-- Index pour la table `motif`
+--
+ALTER TABLE `motif`
+  ADD PRIMARY KEY (`idmotif`);
+
+--
+-- Index pour la table `personnel`
+--
+ALTER TABLE `personnel`
+  ADD PRIMARY KEY (`idpersonnel`),
+  ADD KEY `idservice` (`idservice`);
+
+--
+-- Index pour la table `responsable`
+--
+ALTER TABLE `responsable`
+  ADD PRIMARY KEY (`login`);
+
+--
+-- Index pour la table `service`
+--
+ALTER TABLE `service`
+  ADD PRIMARY KEY (`idservice`);
+
+--
+-- AUTO_INCREMENT pour les tables déchargées
+--
+
+--
+-- AUTO_INCREMENT pour la table `motif`
+--
+ALTER TABLE `motif`
+  MODIFY `idmotif` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- AUTO_INCREMENT pour la table `personnel`
+--
+ALTER TABLE `personnel`
+  MODIFY `idpersonnel` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+
+--
+-- AUTO_INCREMENT pour la table `service`
+--
+ALTER TABLE `service`
+  MODIFY `idservice` int NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=4;
+
+--
+-- Contraintes pour les tables déchargées
+--
+
+ALTER TABLE `absence`
+  ADD CONSTRAINT `absence_ibfk_1` FOREIGN KEY (`idpersonnel`) REFERENCES `personnel` (`idpersonnel`),
+  ADD CONSTRAINT `absence_ibfk_2` FOREIGN KEY (`idmotif`) REFERENCES `motif` (`idmotif`);
+
+ALTER TABLE `personnel`
+  ADD CONSTRAINT `personnel_ibfk_1` FOREIGN KEY (`idservice`) REFERENCES `service` (`idservice`);
+
+SET FOREIGN_KEY_CHECKS = 1;
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
