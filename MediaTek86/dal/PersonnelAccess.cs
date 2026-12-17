@@ -94,7 +94,7 @@ namespace MediaTek86.dal
         }
 
         /// <summary>
-        /// Supprime un personnel et ses absences (si non les absence ne sont pas supprimé)
+        /// Supprime un personnel et ses absences (les absences d'abord, à cause de la clé étrangère)
         /// </summary>
         /// <param name="personnel"></param>
         public void DelPersonnel(Personnel personnel)

@@ -35,7 +35,7 @@ namespace MediaTek86.dal
                 { "@pwd", responsable.Pwd }
             };
             List<object[]> records = access.Manager.ReqSelect(req, parameters);
-            return records != null && records.Count > 0;
+            return records.Count > 0;
         }
     }
 }

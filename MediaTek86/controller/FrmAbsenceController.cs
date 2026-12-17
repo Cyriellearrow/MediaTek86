@@ -73,7 +73,7 @@ namespace MediaTek86.controller
         /// Demande de verification de chevauchement d'une absence dans la base de données
         /// </summary>
         /// <param name="idPersonnel,debut, fin, ancienneDateDebut ">objet absence à vérifier si chevauchement existe</param>
-        public bool ChevauchementExiste(int idPersonnel, DateTime debut, DateTime fin, DateTime? ancienneDateDebut)
+        public bool ChevauchementExiste(int idPersonnel, DateTime debut, DateTime fin, DateTime ancienneDateDebut)
         {
             return absenceAccess.ChevauchementExiste(idPersonnel, debut, fin, ancienneDateDebut);
         }

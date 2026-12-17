@@ -1,4 +1,7 @@
 <Solution>
+  <Project Path="MediaTech86/MediaTech86.vdproj" Type="Installer">
+    <Build />
+  </Project>
   <Project Path="MediaTek86.Documentation/MediaTek86.Documentation.shfbproj" Type="7cf6df6d-3b04-46f8-a40b-537d21bca0b4" Id="ac560202-108c-4c4b-9ce9-99b75f208557" />
   <Project Path="MediaTek86/MediaTek86.csproj" Id="12de4d9f-e21f-4d2d-9a7e-225944fc117b" />
 </Solution>

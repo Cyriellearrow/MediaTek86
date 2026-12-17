@@ -53,7 +53,7 @@ namespace MediaTek86.bddmanager
         public void ReqUpdate(string stringQuery, Dictionary<string, object> parameters = null)
         {
             MySqlCommand command = new MySqlCommand(stringQuery, connection);
-            if (!(parameters is null))
+            if (parameters != null)
             {
                 foreach (KeyValuePair<string, object> parameter in parameters)
                 {
@@ -73,7 +73,7 @@ namespace MediaTek86.bddmanager
         public List<Object[]> ReqSelect(string stringQuery, Dictionary<string, object> parameters = null)
         {
             MySqlCommand command = new MySqlCommand(stringQuery, connection);
-            if (!(parameters is null))
+            if (parameters != null)
             {
                 foreach (KeyValuePair<string, object> parameter in parameters)
                 {

@@ -108,25 +108,21 @@ namespace MediaTek86.dal
         /// <summary>
         /// Vrai si une autre absence du personnel chevauche la période donnée.
         /// </summary>
-        /// /// <param name="idPersonnel">ID du personnel</param>
+        /// <param name="idPersonnel">ID du personnel</param>
         /// <param name="debut">date de début de la période à vérifier</param>
         /// <param name="fin">date de fin de la période à vérifier</param>
         /// <param name="ancienneDateDebut">Ancienne date de l'absence à modifier</param>
-        public bool ChevauchementExiste(int idPersonnel, DateTime debut, DateTime fin, DateTime? ancienneDateDebut)
+        public bool ChevauchementExiste(int idPersonnel, DateTime debut, DateTime fin, DateTime ancienneDateDebut)
         {
             string req = "select count(*) from absence where idpersonnel=@idpersonnel ";
-            req += "and datedebut <= @fin and datefin >= @debut";
+            req += "and datedebut <= @fin and datefin >= @debut and datedebut <> @ancienne";
             Dictionary<string, object> parameters = new Dictionary<string, object>
             {
                 { "@idpersonnel", idPersonnel },
                 { "@debut", debut },
-                { "@fin", fin }
+                { "@fin", fin },
+                { "@ancienne", ancienneDateDebut }
             };
-            if (ancienneDateDebut.HasValue)
-            {
-                req += " and datedebut <> @ancienne";
-                parameters.Add("@ancienne", ancienneDateDebut.Value);
-            }
             List<object[]> res = access.Manager.ReqSelect(req, parameters);
             return Convert.ToInt32(res[0][0]) > 0;
         }

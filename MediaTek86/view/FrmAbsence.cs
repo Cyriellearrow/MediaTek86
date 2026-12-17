@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Windows.Forms;
 using MediaTek86.controller;
 using MediaTek86.model;
@@ -11,11 +10,9 @@ namespace MediaTek86.view
     /// </summary>
     public partial class FrmAbsence : Form
     {
-        private enum Mode { Aucun, Ajout, Modif }
-
         private FrmAbsenceController controller;
         private readonly Personnel personnel;
-        private Mode mode = Mode.Aucun;
+        private bool enModification = false;
         private Absence absenceEnCours = null;
 
         /// <summary>
@@ -54,7 +51,7 @@ namespace MediaTek86.view
             cbMotif.SelectedIndex = -1;
 
             ChargerListe();
-            SetMode(Mode.Aucun);
+            ActiverSaisie(false);
         }
 
         /// <summary>
@@ -76,18 +73,20 @@ namespace MediaTek86.view
 
         private Absence AbsenceSelectionnee()
         {
-            if (dgvAbsences.CurrentRow == null) return null;
-            return dgvAbsences.CurrentRow.DataBoundItem as Absence;
+            if (dgvAbsences.SelectedRows.Count == 0)
+            {
+                return null;
+            }
+            return (Absence)dgvAbsences.SelectedRows[0].DataBoundItem;
         }
 
-        private void SetMode(Mode m)
+        /// <summary>
+        /// Active la zone de saisie ou la zone de liste
+        /// </summary>
+        private void ActiverSaisie(bool saisie)
         {
-            mode = m;
-            bool saisie = (m != Mode.Aucun);
             gbAjouterABS.Enabled = saisie;
             gbAbsence.Enabled = !saisie;
-            if (m == Mode.Modif) gbAjouterABS.Text = "modifier absence";
-            else gbAjouterABS.Text = "ajouter absence";
         }
 
         private void BtnAjouter_Click(object sender, EventArgs e)
@@ -96,7 +95,9 @@ namespace MediaTek86.view
             dtpDebut.Value = DateTime.Today;
             dtpFin.Value = DateTime.Today;
             cbMotif.SelectedIndex = -1;
-            SetMode(Mode.Ajout);
+            enModification = false;
+            gbAjouterABS.Text = "ajouter absence";
+            ActiverSaisie(true);
         }
 
         private void BtnModifier_Click(object sender, EventArgs e)
@@ -104,14 +105,24 @@ namespace MediaTek86.view
             Absence a = AbsenceSelectionnee();
             if (a == null)
             {
-                MessageBox.Show("Veuillez sélectionner une absence.", "Information");
+                MessageBox.Show("Veuillez sélectionner une absence.", "Information", MessageBoxButtons.OK, MessageBoxIcon.Information);
                 return;
             }
+
             absenceEnCours = a;
             dtpDebut.Value = a.DateDebut;
             dtpFin.Value = a.DateFin;
-            cbMotif.SelectedItem = ((List<Motif>)cbMotif.DataSource).Find(m => m.Id == a.IdMotif);
-            SetMode(Mode.Modif);
+
+            foreach (Motif m in cbMotif.Items)
+            {
+                if (m.Id == a.IdMotif)
+                {
+                    cbMotif.SelectedItem = m;
+                }
+            }
+            enModification = true;
+            gbAjouterABS.Text = "modifier absence";
+            ActiverSaisie(true);
         }
 
         private void BtnSupprimer_Click(object sender, EventArgs e)
@@ -144,7 +155,12 @@ namespace MediaTek86.view
                 MessageBox.Show("La date de fin ne peut pas être antérieure à la date de début.", "Alerte");
                 return;
             }
-            DateTime? ancienne = (mode == Mode.Modif) ? absenceEnCours.DateDebut : (DateTime?)null;
+            // en ajout, on met une date qui n'existe pas dans la base pour n'exclure aucune absence
+            DateTime ancienne = new DateTime(1900, 1, 1);
+            if (enModification)
+            {
+                ancienne = absenceEnCours.DateDebut;
+            }
             if (controller.ChevauchementExiste(personnel.Id, debut, fin, ancienne))
             {
                 MessageBox.Show("Une absence est déjà programmée dans ce créneau.", "Alerte");
@@ -153,11 +169,11 @@ namespace MediaTek86.view
 
             Motif motif = (Motif)cbMotif.SelectedItem;
             Absence absence = new Absence(personnel.Id, debut, fin, motif.Id);
-            if (mode == Mode.Ajout)
+            if (enModification == false)
             {
                 controller.AddAbsence(absence);
             }
-            else if (mode == Mode.Modif)
+            else
             {
                 if (MessageBox.Show("Confirmer l'enregistrement des modifications ?", "Confirmation",
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
@@ -167,12 +183,12 @@ namespace MediaTek86.view
                 controller.UpdAbsence(absence, absenceEnCours.DateDebut);
             }
             ChargerListe();
-            SetMode(Mode.Aucun);
+            ActiverSaisie(false);
         }
 
         private void BtnAnnuler_Click(object sender, EventArgs e)
         {
-            SetMode(Mode.Aucun);
+            ActiverSaisie(false);
         }
     }
 }

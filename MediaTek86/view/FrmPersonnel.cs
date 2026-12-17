@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Windows.Forms;
 using MediaTek86.controller;
 using MediaTek86.model;
@@ -11,10 +10,8 @@ namespace MediaTek86.view
     /// </summary>
     public partial class FrmPersonnel : Form
     {
-        private enum Mode { Aucun, Ajout, Modif }
-
         private FrmPersonnelController controller;
-        private Mode mode = Mode.Aucun;
+        private bool enModification = false;
         private Personnel personnelEnCours = null;
 
         public FrmPersonnel()
@@ -50,7 +47,7 @@ namespace MediaTek86.view
             cbService.SelectedIndex = -1;
 
             ChargerListe();
-            SetMode(Mode.Aucun);
+            ActiverSaisie(false);
         }
 
         /// <summary>
@@ -71,8 +68,11 @@ namespace MediaTek86.view
 
         private Personnel PersonnelSelectionne()
         {
-            if (dgvPersonnels.CurrentRow == null) return null;
-            return dgvPersonnels.CurrentRow.DataBoundItem as Personnel;
+            if (dgvPersonnels.SelectedRows.Count == 0)
+            {
+                return null;
+            }
+            return (Personnel)dgvPersonnels.SelectedRows[0].DataBoundItem;
         }
 
         private void ViderChamps()
@@ -85,23 +85,21 @@ namespace MediaTek86.view
         }
 
         /// <summary>
-        /// Active la zone de saisie ou la zone de liste selon le mode
+        /// Active la zone de saisie ou la zone de liste
         /// </summary>
-        private void SetMode(Mode m)
+        private void ActiverSaisie(bool saisie)
         {
-            mode = m;
-            bool saisie = (m != Mode.Aucun);
             gbAjouterPersonnel.Enabled = saisie;
             gbPersonnels.Enabled = !saisie;
-            if (m == Mode.Modif) gbAjouterPersonnel.Text = "modifier personnel";
-            else gbAjouterPersonnel.Text = "ajouter personnel";
         }
 
         private void BtnAjouter_Click(object sender, EventArgs e)
         {
             personnelEnCours = null;
             ViderChamps();
-            SetMode(Mode.Ajout);
+            enModification = false;
+            gbAjouterPersonnel.Text = "ajouter personnel";
+            ActiverSaisie(true);
             txtNom.Focus();
         }
 
@@ -118,8 +116,16 @@ namespace MediaTek86.view
             txtPrenom.Text = p.Prenom;
             txtTel.Text = p.Tel;
             txtMail.Text = p.Mail;
-            cbService.SelectedItem = ((List<Service>)cbService.DataSource).Find(s => s.Id == p.IdService);
-            SetMode(Mode.Modif);
+            foreach (Service s in cbService.Items)
+            {
+                if (s.Id == p.IdService)
+                {
+                    cbService.SelectedItem = s;
+                }
+            }
+            enModification = true;
+            gbAjouterPersonnel.Text = "modifier personnel";
+            ActiverSaisie(true);
         }
 
         private void BtnSupprimer_Click(object sender, EventArgs e)
@@ -146,7 +152,8 @@ namespace MediaTek86.view
                 MessageBox.Show("Veuillez sélectionner un personnel.", "Information");
                 return;
             }
-            new FrmAbsence(p).ShowDialog(this);
+            FrmAbsence frm = new FrmAbsence(p);
+            frm.ShowDialog();
         }
 
         private void BtnEnregistrer_Click(object sender, EventArgs e)
@@ -158,12 +165,12 @@ namespace MediaTek86.view
                 return;
             }
             Service service = (Service)cbService.SelectedItem;
-            if (mode == Mode.Ajout)
+            if (enModification == false)
             {
                 controller.AddPersonnel(new Personnel(0, txtNom.Text.Trim(), txtPrenom.Text.Trim(),
                     txtTel.Text.Trim(), txtMail.Text.Trim(), service.Id));
             }
-            else if (mode == Mode.Modif)
+            else
             {
                 if (MessageBox.Show("Confirmer l'enregistrement des modifications ?", "Confirmation",
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question) != DialogResult.Yes)
@@ -175,13 +182,13 @@ namespace MediaTek86.view
             }
             ViderChamps();
             ChargerListe();
-            SetMode(Mode.Aucun);
+            ActiverSaisie(false);
         }
 
         private void BtnAnnuler_Click(object sender, EventArgs e)
         {
             ViderChamps();
-            SetMode(Mode.Aucun);
+            ActiverSaisie(false);
         }
     }
 }
