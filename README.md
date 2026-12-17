@@ -79,4 +79,4 @@ Il faut ensuite :<br>
 . dans MySQL, exécuter le script gestion_absences.sql (présent à la racine du dépôt) pour créer la BDD, la remplir et créer l'utilisateur ;<br>
 . récupérer le code, l'ouvrir dans Visual Studio ;<br>
 . définir le projet 'MediaTek86' comme projet de démarrage, puis l'exécuter ;<br>
-. se connecter avec le login <code>admin_rh</code> et le mot de passe <code>À COMPLÉTER</code>.
+. se connecter avec le login <code>admin_rh</code> et le mot de passe <code>Admin2026</code>.
