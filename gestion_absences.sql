@@ -141,7 +141,7 @@ CREATE TABLE IF NOT EXISTS `personnel` (
 --
 
 INSERT INTO `personnel` (`idpersonnel`, `nom`, `prenom`, `tel`, `mail`, `idservice`) VALUES
-(1, 'Martin', 'Julie', '0600000001', 'julie.martin@mediatek86.fr', 1),
+(1, 'Martin', 'Julie', '0000000000', 'test@test.fr', 1),
 (2, 'Bernard', 'Lucas', '0600000002', 'lucas.bernard@mediatek86.fr', 2),
 (3, 'Dubois', 'Emma', '0600000003', 'emma.dubois@mediatek86.fr', 3),
 (4, 'Petit', 'Hugo', '0600000004', 'hugo.petit@mediatek86.fr', 1),
