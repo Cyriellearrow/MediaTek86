@@ -27,8 +27,12 @@ La BDD contient aussi la table 'responsable' (login, pwd), utilisée pour l'auth
 
 #### Gestion des absences
 ![Fenêtre des absences](image/fenetre_absence.png)
+
 #### Video tutorial
 (https://drive.google.com/file/d/1-O6bOOpGlc9SxtFEQbZE7kkdY6OqKyEi/view?usp=sharing).
+
+#### documentation technique au format chm
+a trouver dans MediaTek86.Documentation/Help/MediaTek86.Documentation.chm
 
 L'application permet de :<br>
 . se connecter avec le compte du responsable ;<br>
